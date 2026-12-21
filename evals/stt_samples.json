@@ -1,0 +1,27 @@
+[
+  {
+    "id": "STT-01",
+    "reference": "I ordered a laptop three days ago where is my order",
+    "hypothesis": "I ordered a laptop three days ago where is my order"
+  },
+  {
+    "id": "STT-02",
+    "reference": "I want to change the delivery address to Bengaluru",
+    "hypothesis": "I want to change the delivery address to Bangalore"
+  },
+  {
+    "id": "STT-03",
+    "reference": "My email is maya dot sharma at gmail dot com pin four eight two one",
+    "hypothesis": "My email is maya dot sharma at gmail dot com pin four eight two one"
+  },
+  {
+    "id": "STT-04",
+    "reference": "The monitor arrived damaged please initiate a return and refund",
+    "hypothesis": "The monitor arrived damaged please initiate return and refund"
+  },
+  {
+    "id": "STT-05",
+    "reference": "Please transfer me to a human support agent right now",
+    "hypothesis": "Please transfer me to a human support agent right now"
+  }
+]

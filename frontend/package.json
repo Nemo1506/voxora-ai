@@ -1,0 +1,11 @@
+{
+  "name": "voxora-ai-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voxora AI — Enterprise Autonomous Voice Intelligence Console (zero-build ES modules; optional Vite/React target).",
+  "type": "module",
+  "scripts": {
+    "dev": "python ../run.py",
+    "start": "python ../run.py"
+  }
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Voxora AI · Enterprise Autonomous Voice Intelligence</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <section id="login-view" class="login-shell" aria-label="Sign in">
+    <div class="login-card">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">VX</div>
+        <div>
+          <h1>Voxora AI <span class="badge badge-accent">Enterprise</span></h1>
+          <p class="muted">Autonomous Voice Intelligence · E-Commerce Support</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="stack-md">
+        <label class="field">
+          <span>Work Email</span>
+          <input id="login-email" type="email" autocomplete="username" required value="admin@novamart.com" />
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <input id="login-password" type="password" autocomplete="current-password" required value="Admin@Voxora!" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit">Sign in to Voxora Console</button>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <div class="demo-pills-section">
+        <p class="micro-label">Quick Demo Accounts (Multi-Tenant &amp; RBAC)</p>
+        <div class="demo-pills">
+          <button type="button" class="pill-btn" data-email="admin@novamart.com" data-pass="Admin@Voxora!">NovaMart · Admin</button>
+          <button type="button" class="pill-btn" data-email="lead@novamart.com" data-pass="Lead@Voxora!">NovaMart · Lead</button>
+          <button type="button" class="pill-btn" data-email="agent@novamart.com" data-pass="Agent@Voxora!">NovaMart · Agent</button>
+          <button type="button" class="pill-btn" data-email="ops@veloxgear.com" data-pass="Ops@Voxora!">VeloxGear · Admin</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark brand-mark-sm" aria-hidden="true">VX</div>
+        <div>
+          <div class="brand-name">Voxora AI</div>
+          <div class="brand-sub">Voice Intelligence</div>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="main-nav">
+        <button type="button" class="nav-item active" data-view="studio">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Live Voice Studio</span>
+        </button>
+        <button type="button" class="nav-item" data-view="orders">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Orders &amp; Analytics</span>
+        </button>
+        <button type="button" class="nav-item" data-view="tickets">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Escalations &amp; Queue</span>
+          <span id="nav-ticket-count" class="nav-count">0</span>
+        </button>
+        <button type="button" class="nav-item" data-view="kb">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Policies &amp; Hybrid RAG</span>
+        </button>
+        <button type="button" class="nav-item" data-view="distributed">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Distributed Systems</span>
+        </button>
+        <button type="button" class="nav-item" data-view="security">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Security &amp; Audit</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="tenant-card">
+          <div class="micro-label">Active Store Tenant</div>
+          <div id="sidebar-tenant" class="tenant-name">—</div>
+          <div class="user-meta">
+            <span id="sidebar-user">—</span>
+            <span id="sidebar-role" class="badge badge-neutral">—</span>
+          </div>
+        </div>
+        <div class="footer-actions">
+          <button type="button" id="theme-toggle" class="btn btn-ghost btn-sm" title="Toggle theme">Theme</button>
+          <a href="/metrics" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">/metrics</a>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div>
+          <h2 id="view-title">Live Voice Studio</h2>
+          <p id="view-subtitle" class="muted">VAD → STT → Intent → Auth Gate → Order Policy &amp; Tools → Clause-Streamed TTS</p>
+        </div>
+        <div class="topbar-status">
+          <span id="health-pill" class="status-pill status-ok">API Ready</span>
+          <span id="ws-pill" class="status-pill status-neutral">Call Idle</span>
+        </div>
+      </header>
+
+      <main id="view-container" class="content-area" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <dialog id="app-dialog" class="modal-dialog">
+    <div class="modal-head">
+      <h3 id="dialog-title">Details</h3>
+      <button type="button" class="btn btn-ghost btn-sm" id="dialog-close" aria-label="Close dialog">✕</button>
+    </div>
+    <div id="dialog-body" class="modal-body"></div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

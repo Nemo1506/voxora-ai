@@ -145,22 +145,49 @@ Full protocol spec: [`docs/04-api-and-protocols.md`](./docs/04-api-and-protocols
 
 ---
 
+## Dashboard Previews
+
+### Live Voice Studio (6-Agent LangGraph Trace, Waterfall, RAG Citations & Tool Audit)
+![Voxora AI Live Voice Studio](docs/assets/02-voice-studio.png)
+
+### Orders & Call Analytics (Live Order Updates, Containment, CSAT, Token Cost & Call History)
+![Voxora AI Orders and Call Analytics](docs/assets/03-orders-analytics.png)
+
+| Distributed Systems & Circuit Breakers | Security, PII Redaction & Hash-Chained Audit |
+|---|---|
+| ![Voxora AI Distributed Systems](docs/assets/04-distributed-systems.png) | ![Voxora AI Security and Audit](docs/assets/05-security-audit.png) |
+
+---
+
+## Dataset Sources
+
+All data in this repository is **100% synthetic and privacy-safe** (zero real customer PII):
+
+| Dataset / Corpus | Location | Size / Contents | Purpose |
+|---|---|---|---|
+| **E-Commerce Policy Knowledge Base** | `data/kb/` & `data/sample_documents/` | 8 structured Markdown policies (WISMO, address change, auth, returns, cancellation, billing, escalation SLA, warranty) | Grounding Hybrid RAG / Qdrant citations |
+| **Synthetic Customers & Orders** | `src/voxora/storage/seed.py` & `migrations/002_seed_postgres.sql` | 2 tenants (`NovaMart Retail`, `VeloxGear Store`), 4 customers, 5 orders, tracking timelines, sample escalations | Live multi-tenant & auth-gate demos |
+| **Golden Evaluation Queries** | `evals/golden_dataset.json` & `data/synthetic_customers/` | 12 labeled e-commerce queries (expected policy doc, intent, guardrail block flag, PII flag) | RAG Recall@K, MRR, intent, guardrail & PII eval |
+| **STT Reference / Hypothesis Corpus** | `evals/stt_samples.json` & `data/synthetic_customers/` | 5 representative voice call reference vs. transcript pairs | Offline Word Error Rate (WER) calculation |
+
+---
+
 ## Verified Evaluation & Test Results
 
 All metrics below are measured directly by [`evals/run_evals.py`](./evals/run_evals.py) and [`tests/`](./tests/) (zero fabricated benchmarks):
 
 - **Automated Test Suite:** `29 / 29 passing` (unit, integration, 9 microservices, 13 API contracts, RBAC, tenant isolation, DLQ replay, circuit breakers, memory isolation, audit tamper detection).
 
-| # | Metric | Measured Result | Notes |
+| # | Metric | Measured Result | How It Was Calculated |
 |---|---|---|---|
-| 1 | **WER (Word Error Rate)** | **3.64%** | Levenshtein DP on `evals/stt_samples.json`* |
-| 2 | **Response Latency** | **P50 153.8 ms · P95 166.2 ms** | Avg `141.6 ms` local pipeline (TTS disabled) |
-| 3 | **Task Completion Rate** | **100.0% (4/4)** | Auth gate, Maya update, Rohan escalation, injection block |
-| 4 | **RAG Retrieval Quality** | **R@1 90.0% · R@3 100.0% · MRR 0.950** | Avg `0.15 ms` on golden dataset |
-| 5 | **Tool Success Rate** | **100.0% (6/6)** | Real `ToolRegistry` calls against SQLite |
-| 6 | **Hallucination Rate** | **0.0% (0/16 checks)** | Fabricated order IDs & unauthenticated leaks |
-| 7 | **Throughput** | **59.95 turns/sec · 4,189 events/sec** | 10 concurrent sessions + 67 Kafka events drained |
-| 8 | **API Cost / Conversation** | **$0.000000 local · ~$0.000141 cloud** | `282.4` avg tokens/conversation |
+| 1 | **WER (Word Error Rate)** | **3.64%** | Levenshtein word edit distance: `WER = (S + D + I) / N` across `evals/stt_samples.json`* |
+| 2 | **Response Latency** | **P50 153.8 ms · P95 166.2 ms** | `time.perf_counter()` across full `VoiceSessionOrchestrator` turns; nearest-rank percentile (`ceil(p/100 * n) - 1`) |
+| 3 | **Task Completion Rate** | **100.0% (4/4)** | `passed_tasks / total_tasks` verified against actual SQLite DB state (auth gate, Maya address update, Rohan escalation, injection block) |
+| 4 | **RAG Retrieval Quality** | **R@1 90.0% · R@3 100.0% · MRR 0.950** | `Recall@K = hits_in_top_K / N`, `MRR = (1/N) * Σ(1/rank_i)` on `evals/golden_dataset.json` |
+| 5 | **Tool Success Rate** | **100.0% (6/6)** | `ok_tool_calls / valid_authorized_calls` through real `ToolRegistry` |
+| 6 | **Hallucination Rate** | **0.0% (0/16 checks)** | `unsupported_replies / checked_replies` asserting zero fabricated order IDs and zero unauthenticated data leaks |
+| 7 | **Throughput** | **59.95 turns/sec · 4,189 events/sec** | `total_turns / wall_time_s` (10 concurrent sessions) and `events_drained / wall_time_s` (67 Kafka events) |
+| 8 | **API Cost / Conversation** | **$0.000000 local · ~$0.000141 cloud** | `total_tokens / 1000 × rate` from persisted `token_usage` (`282.4` avg tokens/conv; `$0.0005/1K` projected estimate for Gemini) |
 
 *\*Live microphone WER depends on acoustic SNR, accent, and Whisper model size (`tiny.en` vs. `base.en`/`small.en`).*
 

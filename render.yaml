@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: voxora-ai
+    env: docker
+    dockerfilePath: ./Dockerfile.render
+    plan: free
+    healthCheckPath: /healthz
+    envVars:
+      - key: VOXORA_SECRET_KEY
+        generateValue: true
+      - key: VOXORA_WEBHOOK_SECRET
+        generateValue: true
+      - key: VOXORA_TTS_PROVIDER
+        value: edge

@@ -12,6 +12,9 @@
 [![Tests](https://img.shields.io/badge/Tests-29%2F29%20Passing-22c55e)](#verified-evaluation--test-results)
 [![Eval](https://img.shields.io/badge/RAG%20Recall%403-100%25-38bdf8)](#verified-evaluation--test-results)
 [![Zero-Key Ready](https://img.shields.io/badge/Live%20Demo-Zero%20API%20Keys%20Required-8b5cf6)](#quickstart)
+[![Live App](https://img.shields.io/badge/Live%20App-Render-009688?style=for-the-badge)](https://voxora-ai-itoc.onrender.com)
+
+> **🌐 Live Public Demo:** https://voxora-ai-itoc.onrender.com · **Swagger Docs:** https://voxora-ai-itoc.onrender.com/docs
 
 [Architecture](#-system-architecture) · [9-Step Call Flow](#-the-9-step-autonomous-call-flow) · [Microservices](#-backend-microservices) · [API Contracts](#-api-contracts) · [Evaluations](#-verified-evaluation--test-results) · [Quickstart](#-quickstart) · [Docs](#-documentation)
 
